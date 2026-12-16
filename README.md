@@ -187,7 +187,7 @@ Content-Type: application/json
 
 ```json
 {
-  "response": "Here are the bank accounts associated with your profile..."
+  "response": "Here are the bank accounts linked to your profile:\n\n| Account Number | Account Type |\n|-----------------|--------------|\n| 1001001001 | SAVINGS |\n| 1001001004 | CURRENT |\n\nLet me know if you’d like details (balance, recent transactions, or a summary) for a specific account!"
 }
 ```
 
@@ -205,6 +205,26 @@ Customers can interact with the assistant using natural language.
 | Show my December transactions | Generate current-month summary |
 | Show my previous month's summary | Generate previous-month summary |
 | Summarize transactions from December 1 to December 10 | Generate date-range summary |
+
+### Example: Transaction Summary Response
+
+**Customer Query:**
+
+```json
+{
+  "message": "Give me the transaction summary for account 1001001001"
+}
+```
+
+**API Response:**
+
+```json
+{
+  "response": "**Transaction Summary for Account 1001001001**\n\n| Category | Amount | Count |\n|----------|--------|-------|\n| **Successful Debit** | ₹ 3,000.00 | 2 |\n| **Successful Credit** | ₹ 10,000.00 | 1 |\n| **Failed** | ₹ 1,500.00 | 1 |\n| **Pending** | ₹ 3,000.00 | 1 |\n| **Total Transactions** | – | 5 |\n\n*Currency: INR*"
+}
+```
+
+*Note: Financial calculations are performed by the Java backend using BigDecimal. The LLM formats the returned results into a conversational response.*
 
 ### Authentication Examples
 
